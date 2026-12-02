@@ -15,13 +15,14 @@
         .header { margin-bottom: 32px; text-align: center; }
         .header h1 { font-size: 32px; margin-bottom: 8px; }
         .header p { color: #888; font-size: 15px; }
-        .updating { text-align: center; color: #666; font-size: 13px; margin-bottom: 28px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
         .module { background: #141414; border: 1px solid #222; border-radius: 14px; padding: 22px 20px; text-decoration: none; color: #fff; transition: all 0.22s; display: block; }
         .module:hover { border-color: #FE2C55; transform: translateY(-3px); background: #1a1a1a; }
         .module .num { font-size: 12px; color: #FE2C55; font-weight: 600; margin-bottom: 6px; }
         .module h3 { font-size: 16px; margin-bottom: 6px; }
         .module p { color: #777; font-size: 13px; line-height: 1.5; }
+        .module.updating { opacity: 0.5; pointer-events: none; text-align: center; }
+        .module.updating h3 { color: #888; }
         footer { text-align: center; padding: 30px 20px; color: #555; font-size: 13px; border-top: 1px solid #222; margin-top: 40px; }
         @media (max-width: 640px) { .header h1 { font-size: 26px; } .nav { padding: 14px 16px; } }
     </style>
@@ -36,7 +37,6 @@
             <h1>学习中心</h1>
             <p>按模块整理的实战内容，持续更新</p>
         </div>
-        <div class="updating">内容持续更新中</div>
         <div class="grid">
             <a href="01-cognitive.html" class="module">
                 <div class="num">01</div>
@@ -88,6 +88,10 @@
                 <h3>行业观察</h3>
                 <p>跨境老炮与观察者的深度分享</p>
             </a>
+            <div class="module updating">
+                <h3>持续更新中</h3>
+                <p>更多内容敬请期待</p>
+            </div>
         </div>
     </div>
     <footer>TikTok 跨境资源站 · 学习中心</footer>
