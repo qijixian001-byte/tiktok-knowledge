@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TikTok 跨境工具与干货资源</title>
+    <title>TikTok 跨境资源站</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -16,163 +16,204 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 40px;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(12px);
+            padding: 16px 36px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(16px);
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
         }
         .logo {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             background: linear-gradient(90deg, #25F4EE, #FE2C55);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .nav-links a {
-            color: #ccc;
-            text-decoration: none;
-            margin-left: 24px;
-            font-size: 15px;
-        }
-        .nav-links a:hover { color: #25F4EE; }
         .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            padding: 90px 20px 70px;
-            background: radial-gradient(circle at 25% 35%, rgba(37,244,238,0.12), transparent 42%),
-                        radial-gradient(circle at 75% 65%, rgba(254,44,85,0.12), transparent 42%);
+            padding: 80px 20px;
+            background: radial-gradient(ellipse at 20% 40%, rgba(37,244,238,0.1), transparent 50%),
+                        radial-gradient(ellipse at 80% 60%, rgba(254,44,85,0.1), transparent 50%);
         }
         .hero h1 {
-            font-size: 44px;
+            font-size: 52px;
             font-weight: 800;
-            margin-bottom: 14px;
-            background: linear-gradient(90deg, #25F4EE, #FE2C55);
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #25F4EE 0%, #FE2C55 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .hero .subtitle {
-            font-size: 18px;
-            color: #aaa;
-            margin-bottom: 8px;
+            font-size: 17px;
+            color: #999;
+            max-width: 460px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
         }
-        .hero .tags {
+        .btn {
+            padding: 14px 36px;
+            border-radius: 30px;
             font-size: 15px;
-            color: #25F4EE;
-            margin-bottom: 28px;
+            font-weight: 600;
+            text-decoration: none;
+            background: linear-gradient(90deg, #FE2C55, #25F4EE);
+            color: #fff;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .hero .meta {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #666;
         }
         .section {
-            max-width: 1140px;
+            max-width: 900px;
             margin: 0 auto;
-            padding: 40px 20px 60px;
+            padding: 50px 20px 40px;
         }
-        .section h2 {
-            font-size: 26px;
-            margin-bottom: 6px;
+        .section-title {
+            font-size: 20px;
             text-align: center;
+            margin-bottom: 28px;
+            color: #aaa;
         }
-        .section .desc {
-            text-align: center;
-            color: #888;
-            margin-bottom: 32px;
-            font-size: 15px;
-        }
-        .modules {
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
         }
-        .module {
-            background: #141414;
+        .card {
+            background: #121212;
             border: 1px solid #222;
-            border-radius: 16px;
-            padding: 28px 22px;
+            border-radius: 14px;
+            padding: 28px 24px;
             text-decoration: none;
             color: #fff;
-            transition: all 0.25s;
             display: block;
+            transition: all 0.22s;
         }
-        .module:hover {
+        .card:hover {
             border-color: #FE2C55;
-            transform: translateY(-4px);
-            background: #1a1a1a;
+            transform: translateY(-3px);
         }
-        .module .icon {
-            font-size: 28px;
-            margin-bottom: 12px;
+        .card.highlight {
+            border-color: #25F4EE;
+            box-shadow: 0 0 20px rgba(37,244,238,0.25);
         }
-        .module h3 { font-size: 18px; margin-bottom: 8px; }
-        .module p { color: #888; font-size: 13px; line-height: 1.5; }
-        .coming {
-            opacity: 0.6;
+        .card.updating {
+            opacity: 0.5;
             pointer-events: none;
         }
-        .coming .tag {
-            display: inline-block;
+        .card .icon { font-size: 28px; margin-bottom: 12px; }
+        .card h3 { font-size: 18px; margin-bottom: 8px; }
+        .card p { color: #777; font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag {
             font-size: 11px;
-            background: #333;
-            color: #aaa;
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-left: 6px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: #888;
+            padding: 3px 10px;
+            border-radius: 12px;
         }
+        .recent {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+        }
+        .recent h3 {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .recent-list { list-style: none; }
+        .recent-list a {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid #1a1a1a;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .recent-list a:hover { color: #25F4EE; }
         footer {
             text-align: center;
-            padding: 36px 20px;
-            color: #555;
-            font-size: 13px;
-            border-top: 1px solid #222;
+            padding: 32px 20px;
+            color: #444;
+            font-size: 12px;
+            border-top: 1px solid #1a1a1a;
         }
         @media (max-width: 640px) {
-            .hero h1 { font-size: 30px; }
-            .nav { padding: 14px 18px; }
+            .hero h1 { font-size: 34px; }
+            .nav { padding: 14px 16px; }
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <nav class="nav">
         <div class="logo">TikTok 跨境资源站</div>
-        <div class="nav-links">
-            <a href="#modules">全部模块</a>
-        </div>
     </nav>
 
     <section class="hero">
-        <h1>TikTok 跨境工具与干货</h1>
-        <p class="subtitle">工具整合 × 实战干货 × 资源库</p>
-        <p class="tags">选品 · 投放 · 内容 · 达人 · 避坑</p>
+        <h1>TikTok 跨境<br>一站式资源</h1>
+        <p class="subtitle">学习中心持续更新，帮你少走弯路，快速上手。</p>
+        <a href="#entry" class="btn">开始浏览</a>
+        <div class="meta">已收录 50+ 篇实战内容</div>
     </section>
 
-    <section class="section" id="modules">
-        <h2>资源模块</h2>
-        <p class="desc">持续更新中</p>
-        <div class="modules">
-            <a href="modules/01-cognitive.html" class="module">
+    <section class="section" id="entry">
+        <h2 class="section-title">资源模块</h2>
+        <div class="grid">
+            <a href="modules/01-cognitive.html" class="card">
                 <div class="icon">📚</div>
-                <h3>实战知识库</h3>
-                <p>认知基础、市场、选品、达人、投放、内容、技巧、避坑等完整模块</p>
+                <h3>学习中心</h3>
+                <p>认知、市场、选品、达人、投放、内容、技巧、避坑完整体系</p>
+                <div class="tags">
+                    <span class="tag">认知基础</span>
+                    <span class="tag">东南亚市场</span>
+                    <span class="tag">投放与 GMV Max</span>
+                    <span class="tag">避坑血泪史</span>
+                </div>
             </a>
-            <a href="#" class="module coming">
-                <div class="icon">🛠️</div>
-                <h3>工具箱 <span class="tag">即将上线</span></h3>
-                <p>选品工具、数据分析、广告计算器、素材模板等实用工具</p>
-            </a>
-            <a href="#" class="module coming">
-                <div class="icon">📄</div>
-                <h3>干货资料 <span class="tag">即将上线</span></h3>
-                <p>选品表、投放模板、达人合作话术、复盘表格等可下载资料</p>
-            </a>
-            <a href="#" class="module coming">
-                <div class="icon">📊</div>
-                <h3>数据看板 <span class="tag">即将上线</span></h3>
-                <p>市场趋势、热门类目、竞品参考等数据汇总</p>
-            </a>
+            <div class="card updating">
+                <div class="icon">✨</div>
+                <h3>新功能开发中</h3>
+                <p>更多模块持续上线，敬请期待。</p>
+            </div>
         </div>
     </section>
 
-    <footer>
-        TikTok 跨境资源站 · 工具与干货整合
-    </footer>
+    <section class="recent">
+        <h3>热门内容</h3>
+        <ul class="recent-list">
+            <li><a href="modules/articles/pitfalls-copy.html">做跨境最怕没资源，怕把国内那一套生搬硬套</a></li>
+            <li><a href="modules/articles/pitfalls-samples.html">凌晨一点的吐槽电话：寄了60个样品，全打了水漂</a></li>
+            <li><a href="modules/articles/tips-ai-million.html">月入百万吗？TikTok上的一批卖家靠AI视频真的做到了</a></li>
+        </ul>
+    </section>
+
+    <footer>TikTok 跨境资源站</footer>
+    <script>
+        document.querySelector('.btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector('#entry');
+            target.scrollIntoView({ behavior: 'smooth' });
+            const card = target.querySelector('.card');
+            setTimeout(() => {
+                card.classList.add('highlight');
+                setTimeout(() => card.classList.remove('highlight'), 1200);
+            }, 600);
+        });
+    </script>
 </body>
 </html>
