@@ -1,0 +1,22 @@
+{
+  "brand": "TikTok Resource Center",
+  "name_zh": "TikTok 跨境资源中心",
+  "access": "public-free",
+  "description": "面向全球 TikTok 跨境从业者的免费资源整合平台",
+  "categories": [
+    {"id":"knowledge","name":"干货知识","path":"knowledge/","status":"active"},
+    {"id":"tools","name":"实用工具","path":"tools/","status":"coming-soon"},
+    {"id":"resources","name":"资源导航","path":"resources/","status":"collecting"},
+    {"id":"markets","name":"全球市场","path":"markets/","status":"coming-soon"},
+    {"id":"updates","name":"政策资讯","path":"updates/","status":"coming-soon"},
+    {"id":"creative","name":"素材资源","path":"creative/","status":"coming-soon"},
+    {"id":"downloads","name":"文件模板","path":"downloads/","status":"collecting"},
+    {"id":"ecosystem","name":"服务生态","path":"ecosystem/","status":"coming-soon"}
+  ],
+  "policy": {
+    "membership": false,
+    "paidContent": false,
+    "paidTools": false,
+    "paidDownloads": false
+  }
+}
